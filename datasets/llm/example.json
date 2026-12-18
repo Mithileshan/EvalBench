@@ -1,0 +1,8 @@
+[
+  {
+    "id": "capital",
+    "kind": "llm",
+    "question": "Capital of France?",
+    "reference": "Paris"
+  }
+]

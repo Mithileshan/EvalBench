@@ -1,0 +1,16 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install ".[test]"
+      - run: python -m pytest -q
+      - run: python -m scripts.evaluate datasets/rag/example.jsonl datasets/agents/example.json datasets/llm/example.json --candidate baseline
+      - run: docker compose build
+      - run: docker compose up -d
+      - run: curl --retry 20 --retry-connrefused -f http://localhost:8000/health

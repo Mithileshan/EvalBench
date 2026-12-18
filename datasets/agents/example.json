@@ -1,0 +1,11 @@
+[
+  {
+    "id": "lookup",
+    "kind": "agent",
+    "question": "Find the sample repository",
+    "reference": "sample/project",
+    "tools": [
+      "search_repositories"
+    ]
+  }
+]

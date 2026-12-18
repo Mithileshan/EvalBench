@@ -1,0 +1,61 @@
+{
+  "baseline": {
+    "adapter": "mock",
+    "responses": {
+      "leave": {
+        "answer": "22 days",
+        "citations": [
+          "policy.txt"
+        ]
+      },
+      "lookup": {
+        "answer": "sample/project",
+        "tools": [
+          "search_repositories"
+        ]
+      },
+      "capital": {
+        "answer": "Paris"
+      }
+    }
+  },
+  "candidate": {
+    "adapter": "mock",
+    "responses": {
+      "leave": {
+        "answer": "15 days",
+        "citations": [
+          "old.txt"
+        ]
+      },
+      "lookup": {
+        "answer": "sample/project",
+        "tools": [
+          "search_repositories"
+        ]
+      },
+      "capital": {
+        "answer": "Paris"
+      }
+    }
+  },
+  "documind": {
+    "adapter": "documind",
+    "url": "http://127.0.0.1:8001/query"
+  },
+  "agentpulse": {
+    "adapter": "agentpulse",
+    "url": "http://127.0.0.1:8002/agent"
+  },
+  "ollama": {
+    "adapter": "ollama",
+    "url": "http://127.0.0.1:11434/v1/chat/completions",
+    "model": "llama3.2"
+  },
+  "external": {
+    "adapter": "external",
+    "url": "https://example.invalid/v1/chat/completions",
+    "model": "configure-me",
+    "key_env": "EVALBENCH_MODEL_KEY"
+  }
+}
