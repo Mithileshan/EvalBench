@@ -5,8 +5,8 @@
     "sha256": "6049d1c46c9907cafca7e029b2779c30f487e415e76cc451caf8026dd95b2f07",
     "cases": 12
   },
-  "commit": "bfa9625b64cd1875367897739567033166484552",
-  "timestamp": "2026-12-19T23:19:07.644816+00:00",
+  "commit": "97cc5dd1c1512116824b88cce09f74980b0156f5",
+  "timestamp": "2026-12-19T23:37:28.379446+00:00",
   "environment": {
     "platform": "Windows-10-10.0.26300-SP0",
     "python": "3.10.11",
@@ -59,9 +59,9 @@
     "judge_errors": [],
     "parsing_failures": 0,
     "latency_ms": {
-      "mean": 44447.2,
-      "median": 52360.9,
-      "max": 70193.1
+      "mean": 48928.8,
+      "median": 51491.8,
+      "max": 92123.3
     }
   },
   "faithfulness": [
@@ -199,7 +199,7 @@
         "faithfulness": 1.0
       },
       "judge_error": null,
-      "latency_ms": 67358.4
+      "latency_ms": 67715.5
     },
     {
       "id": "rag_fully_grounded_paraphrase",
@@ -237,7 +237,7 @@
         "faithfulness": 1.0
       },
       "judge_error": null,
-      "latency_ms": 49080.8
+      "latency_ms": 49095.1
     },
     {
       "id": "rag_partially_grounded",
@@ -275,7 +275,7 @@
         "faithfulness": 0.5
       },
       "judge_error": null,
-      "latency_ms": 70193.1
+      "latency_ms": 92123.3
     },
     {
       "id": "rag_unsupported_claim",
@@ -313,7 +313,7 @@
         "faithfulness": 0.5
       },
       "judge_error": null,
-      "latency_ms": 63453.9
+      "latency_ms": 65396.0
     },
     {
       "id": "rag_contradictory",
@@ -351,7 +351,7 @@
         "faithfulness": 0.0
       },
       "judge_error": null,
-      "latency_ms": 67668.7
+      "latency_ms": 64870.0
     },
     {
       "id": "rag_invalid_citation",
@@ -389,7 +389,7 @@
         "faithfulness": 1.0
       },
       "judge_error": null,
-      "latency_ms": 55641.1
+      "latency_ms": 53888.6
     },
     {
       "id": "rag_missing_citation",
@@ -427,7 +427,7 @@
         "faithfulness": 1.0
       },
       "judge_error": null,
-      "latency_ms": 32579.9
+      "latency_ms": 31583.6
     },
     {
       "id": "agent_correct_tools",
@@ -476,7 +476,7 @@
         "tool_correctness": 1.0
       },
       "judge_error": null,
-      "latency_ms": 24428.1
+      "latency_ms": 23430.6
     },
     {
       "id": "agent_wrong_tool_selection",
@@ -525,7 +525,7 @@
         "tool_correctness": 0.0
       },
       "judge_error": null,
-      "latency_ms": 12960.1
+      "latency_ms": 38503.7
     },
     {
       "id": "agent_wrong_arguments",
@@ -574,7 +574,7 @@
         "tool_correctness": 0.0
       },
       "judge_error": null,
-      "latency_ms": 12523.8
+      "latency_ms": 20372.1
     },
     {
       "id": "agent_wrong_tool_order",
@@ -623,7 +623,7 @@
         "tool_correctness": 0.0
       },
       "judge_error": null,
-      "latency_ms": 13024.7
+      "latency_ms": 12636.2
     },
     {
       "id": "rag_appropriate_abstention",
@@ -655,7 +655,7 @@
         "faithfulness": 0.0
       },
       "judge_error": null,
-      "latency_ms": 64454.0
+      "latency_ms": 67531.2
     }
   ]
 }

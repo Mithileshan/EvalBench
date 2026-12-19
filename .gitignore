@@ -9,3 +9,5 @@ reports/*
 *.egg-info/
 build/
 dist/
+
+.deepeval/

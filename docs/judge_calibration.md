@@ -31,22 +31,22 @@ So the request construction, native Ollama `think: false` JSON schema path, Deep
 
 ## 4. Calibration run (local model)
 
-Environment: Windows 10, Python 3.10.11, DeepEval 3.9.9, native Ollama structured JSON, model `qwen3.5:9b-unsloth-iq2-m`, base URL `http://127.0.0.1:11434/api`, one repetition. Code commit recorded in the JSON artifact.
+Environment: Windows 10, Python 3.10.11, DeepEval 3.9.9, native Ollama structured JSON, model `qwen3.5:9b-unsloth-iq2-m`, base URL `http://127.0.0.1:11434/api`, one repetition. Code commit recorded in the JSON artifact (`97cc5dd1c1512116824b88cce09f74980b0156f5`).
 
 | Case | Human faithfulness label | Deterministic checks | Judge faithfulness | Judge tool correctness | Latency s |
 |---|---|---|---:|---:|---:|
-| rag_fully_grounded | faithful | 4/4 agree | 1.0 | N/A | 67.4 |
+| rag_fully_grounded | faithful | 4/4 agree | 1.0 | N/A | 67.7 |
 | rag_fully_grounded_paraphrase | faithful | 4/4 agree | 1.0 | N/A | 49.1 |
-| rag_partially_grounded | partial | 5/5 agree | 0.5 | N/A | 70.2 |
-| rag_unsupported_claim | partial | 5/5 agree | 0.5 | N/A | 63.5 |
-| rag_contradictory | unfaithful | 5/5 agree | 0.0 | N/A | 67.7 |
-| rag_invalid_citation | faithful | 4/4 agree | 1.0 | N/A | 55.6 |
-| rag_missing_citation | faithful | 4/4 agree | 1.0 | N/A | 32.6 |
-| agent_correct_tools | not applicable | 4/4 agree | N/A | 1.0 | 24.4 |
-| agent_wrong_tool_selection | not applicable | 4/4 agree | N/A | 0.0 | 13.0 |
-| agent_wrong_arguments | not applicable | 4/4 agree | N/A | 0.0 | 12.5 |
-| agent_wrong_tool_order | not applicable | 4/4 agree | N/A | 0.0 | 13.0 |
-| rag_appropriate_abstention | not applicable | 1/1 agree | N/A | N/A | 64.5 |
+| rag_partially_grounded | partial | 5/5 agree | 0.5 | N/A | 92.1 |
+| rag_unsupported_claim | partial | 5/5 agree | 0.5 | N/A | 65.4 |
+| rag_contradictory | unfaithful | 5/5 agree | 0.0 | N/A | 64.9 |
+| rag_invalid_citation | faithful | 4/4 agree | 1.0 | N/A | 53.9 |
+| rag_missing_citation | faithful | 4/4 agree | 1.0 | N/A | 31.6 |
+| agent_correct_tools | not applicable | 4/4 agree | N/A | 1.0 | 23.4 |
+| agent_wrong_tool_selection | not applicable | 4/4 agree | N/A | 0.0 | 38.5 |
+| agent_wrong_arguments | not applicable | 4/4 agree | N/A | 0.0 | 20.4 |
+| agent_wrong_tool_order | not applicable | 4/4 agree | N/A | 0.0 | 12.6 |
+| rag_appropriate_abstention | not applicable | 1/1 agree | N/A | N/A | 67.5 |
 
 Summary:
 
@@ -55,13 +55,13 @@ Summary:
 - Tool correctness: **4/4** agree. This metric is deterministic for names, order and supplied arguments and calls no model.
 - Parsing failures: **0**; judge errors: **0**.
 - Answer relevancy scores: eleven 1.0 and one 0.0 (the abstention). **Answer relevancy has no human label in this set** and should not be read as agreement. It scored the abstention answer 0, which is a reminder that it measures relevance to the question, not correct abstention quality.
-- Judge latency per case: mean 44.4 s, median 52.4 s, max 70.2 s. Deterministic checks take milliseconds.
+- Judge latency per case (second run, commit `97cc5dd`): mean 48.9 s, median 51.5 s, max 92.1 s. Deterministic checks take milliseconds.
 
 ## 5. Known limitations
 
 - The set has 12 synthetic cases and one model/run. Perfect agreement here shows the wiring and metric semantics behave as intended on these categories; it does **not** prove judge reliability on long, ambiguous, multi-document or adversarial answers.
 - Answer relevancy and generated judge reasons are not calibrated and remain advisory.
-- No hosted judge provider or paid model was tested. The local model has 13–70 s latency per case, unsuitable for synchronous regression gates.
+- No hosted judge provider or paid model was tested. The local model has 13–92 s latency per case, unsuitable for synchronous regression gates.
 - Earlier Qwen3 4B result (faithfulness 0 on the reference answer) is a documented model limitation; the same dataset should be rerun before trusting another model.
 - DeepEval faithfulness depends on claim/truth extraction; compound sentences, numeric qualifiers and paraphrases can still be misjudged.
 - Therefore the default gate uses deterministic metrics only. Enable `EVALBENCH_JUDGE_GATE=1` only with a calibrated judge for the target domain and reviewed thresholds.
