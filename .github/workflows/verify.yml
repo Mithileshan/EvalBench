@@ -12,5 +12,9 @@ jobs:
       - run: python -m pytest -q
       - run: python -m scripts.evaluate datasets/rag/example.jsonl datasets/agents/example.json datasets/llm/example.json --candidate baseline
       - run: docker compose build
-      - run: docker compose up -d
-      - run: curl --retry 20 --retry-connrefused -f http://localhost:8000/health
+      - run: docker compose up -d --wait --wait-timeout 100
+      - run: |
+          curl -fsS http://127.0.0.1:8000/health
+          curl -fsS http://127.0.0.1:8501/_stcore/health
+      - if: failure()
+        run: docker compose logs
