@@ -47,6 +47,22 @@
     "adapter": "agentpulse",
     "url": "http://127.0.0.1:8002/agent"
   },
+  "agentpulse_failure": {
+    "adapter": "agentpulse",
+    "url": "http://127.0.0.1:8002/agent?failure=true"
+  },
+  "local_qwen_small": {
+    "adapter": "ollama",
+    "url": "http://127.0.0.1:18081/v1/chat/completions",
+    "model": "documind-local",
+    "prompt": "Return only the answer, no explanation or punctuation."
+  },
+  "local_qwen_instruct": {
+    "adapter": "ollama",
+    "url": "http://127.0.0.1:11434/v1/chat/completions",
+    "model": "qwen3:4b-instruct",
+    "prompt": "Return only the answer, no explanation or punctuation."
+  },
   "ollama": {
     "adapter": "ollama",
     "url": "http://127.0.0.1:11434/v1/chat/completions",

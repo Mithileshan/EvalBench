@@ -55,3 +55,11 @@ For optional integrations install ".[observability]". Export LANGFUSE_PUBLIC_KEY
 ## Local verification
 
 Six pytest tests passed. The three-case synthetic control passed. The candidate failed one case, with the leave score declining from 1.0 to 0.4. The offline AgentPulse API also returned three completed tool calls through the adapter. These observations describe fixture and protocol behavior. Live model quality, optional judges, remote traces, Docker and dashboard rendering remain unverified.
+
+## Local integration verification
+
+Six tests passed using a shared Python environment. The dataset loader accepted one RAG case, three language model cases and one agent case. A live HTTP comparison through POST /runs used `agentpulse` on both sides with `datasets/agents/agentpulse.json`. Both scored 1.0 in offline simulation. Report retrieval and CSV export passed. This checks repeatability for one fixture.
+
+For authenticated DocuMind queries, set `EVALBENCH_DOCUMIND_QUERY_URL` to the workspace query endpoint and `EVALBENCH_DOCUMIND_TOKEN` to its bearer token. The `documind_dense` configuration selects dense retrieval. Ingestion failed before the comparison could run.
+
+DeepEval scoring and Langfuse trace delivery remain unverified. Neither SDK was installed, and the local report alone cannot confirm remote delivery.

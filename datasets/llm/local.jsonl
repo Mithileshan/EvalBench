@@ -1,0 +1,3 @@
+{"id":"capital","kind":"llm","question":"What is the capital of France?","reference":"Paris"}
+{"id":"sum","kind":"llm","question":"What is 19 plus 23? Give digits only.","reference":"42"}
+{"id":"extract","kind":"llm","question":"Extract only the code from this note: submit form SVC-317 to Operations.","reference":"SVC-317"}

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "frameworks",
+    "kind": "agent",
+    "question": "Compare FastAPI, Flask and Django",
+    "reference": "PYTHON WEB FRAMEWORKS\n\nResearch question: Compare FastAPI, Flask and Django\n\nCompare three common approaches to building Python web services.\n\nDEMO OBSERVATIONS\n1. FastAPI — typed request models, automatic OpenAPI docs, and async-friendly endpoints.\n2. Flask — lightweight request routing with a flexible extension-based ecosystem.\n3. Django — batteries-included framework with ORM, admin, and authentication features.\n\nTAKEAWAY\nFor a small typed API, FastAPI is a good starting point. Flask is useful for a minimal, flexible service; Django makes sense when you want its integrated web-app features. Choose based on requirements, not hype.\n\nNote: This answer uses local, curated examples; it is NOT a live web search or an LLM-generated research report.",
+    "tools": ["gather_examples", "compare_options", "draft_takeaway"]
+  }
+]
