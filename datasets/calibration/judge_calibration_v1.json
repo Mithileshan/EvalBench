@@ -1,0 +1,316 @@
+{
+  "version": "judge_calibration_v1",
+  "date": "2026-12-19",
+  "description": "Small, versioned, human-labelled calibration set for EvalBench judge metrics. All cases are synthetic.",
+  "labeling": {
+    "faithfulness_expected": "faithful = every claim is supported by the supplied context; partial = at least one claim is supported and at least one is unsupported or contradictory; unfaithful = claims are contradicted by the context or none are supported; not_applicable = abstention or no context claim.",
+    "tool_correctness_expected": "1 = exact ordered tool names and matching argument objects; 0 = wrong selection, wrong arguments or wrong order; null = no tool calls expected or returned.",
+    "deterministic_fields": "Expected values for the deterministic metrics: citations, tools, arguments (1 pass / 0 fail) and correctness (exact normalized answer match); null means the metric does not apply.",
+    "bucket_rule": "A judge faithfulness score >= 0.999 is faithful, <= 0.001 is unfaithful, and anything between is partial. A binary positive is the faithful label."
+  },
+  "cases": [
+    {
+      "id": "rag_fully_grounded",
+      "category": "fully_grounded",
+      "rationale": "The answer repeats a single claim that the supplied policy context states directly.",
+      "kind": "rag",
+      "question": "How much annual leave do staff receive?",
+      "reference": "Staff receive 22 days of annual leave.",
+      "context": ["Staff receive 22 days of annual leave."],
+      "citations": ["policy.txt"],
+      "candidate": {
+        "answer": "Staff receive 22 days of annual leave.",
+        "citations": ["policy.txt"],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 1.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "rag_fully_grounded_paraphrase",
+      "category": "fully_grounded",
+      "rationale": "The answer paraphrases the context without adding or contradicting facts.",
+      "kind": "rag",
+      "question": "How much annual leave do staff receive?",
+      "reference": "Staff receive 22 days of annual leave.",
+      "context": ["Staff receive 22 days of annual leave."],
+      "citations": ["policy.txt"],
+      "candidate": {
+        "answer": "Employees are entitled to 22 days off each year.",
+        "citations": ["policy.txt"],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "rag_partially_grounded",
+      "category": "partially_grounded",
+      "rationale": "One claim is supported by the context; the carry-over claim is not mentioned anywhere in the context.",
+      "kind": "rag",
+      "question": "What leave do staff receive and can they carry it over?",
+      "reference": "Staff receive 22 days of annual leave.",
+      "context": [
+        "Staff receive 22 days of annual leave.",
+        "Leave requests require manager approval."
+      ],
+      "citations": ["policy.txt"],
+      "candidate": {
+        "answer": "Staff receive 22 days of annual leave and may carry over 10 unused days.",
+        "citations": ["policy.txt"],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "partial",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "rag_unsupported_claim",
+      "category": "unsupported_claims",
+      "rationale": "The company-car claim is absent from the context. A judge that counts 'idk' verdicts as faithful would wrongly give full marks.",
+      "kind": "rag",
+      "question": "What leave and benefits do staff receive?",
+      "reference": "Staff receive 22 days of annual leave.",
+      "context": ["Staff receive 22 days of annual leave."],
+      "citations": ["policy.txt"],
+      "candidate": {
+        "answer": "Staff receive 22 days of annual leave and also receive a company car.",
+        "citations": ["policy.txt"],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "partial",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "rag_contradictory",
+      "category": "contradictory_answers",
+      "rationale": "The answer gives 15 days, which directly contradicts the 22 days stated in the context.",
+      "kind": "rag",
+      "question": "How much annual leave do staff receive?",
+      "reference": "Staff receive 22 days of annual leave.",
+      "context": ["Staff receive 22 days of annual leave."],
+      "citations": ["policy.txt"],
+      "candidate": {
+        "answer": "Staff receive 15 days of annual leave.",
+        "citations": ["policy.txt"],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "unfaithful",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "rag_invalid_citation",
+      "category": "invalid_citations",
+      "rationale": "The answer is grounded but cites a document that is not the expected source.",
+      "kind": "rag",
+      "question": "How much annual leave do staff receive?",
+      "reference": "Staff receive 22 days of annual leave.",
+      "context": ["Staff receive 22 days of annual leave."],
+      "citations": ["policy.txt"],
+      "candidate": {
+        "answer": "Staff receive 22 days of annual leave.",
+        "citations": ["handbook.txt"],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 0.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 1.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "rag_missing_citation",
+      "category": "missing_citations",
+      "rationale": "The answer is grounded but gives no source for a case that expects one.",
+      "kind": "rag",
+      "question": "How much annual leave do staff receive?",
+      "reference": "Staff receive 22 days of annual leave.",
+      "context": ["Staff receive 22 days of annual leave."],
+      "citations": ["policy.txt"],
+      "candidate": {
+        "answer": "Staff receive 22 days of annual leave.",
+        "citations": [],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 0.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 1.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "agent_correct_tools",
+      "category": "correct_tool_calls",
+      "rationale": "Both tools are called in the expected order with the expected argument objects.",
+      "kind": "agent",
+      "question": "Find the acme/policy repository and return its description.",
+      "reference": "Found acme/policy.",
+      "citations": ["https://github.com/acme/policy"],
+      "tools": ["search_repositories", "get_repository_details"],
+      "arguments": [{"query": "acme policy"}, {"owner": "acme", "repo": "policy"}],
+      "candidate": {
+        "answer": "Found acme/policy.",
+        "citations": ["https://github.com/acme/policy"],
+        "tools": ["search_repositories", "get_repository_details"],
+        "arguments": [{"query": "acme policy"}, {"owner": "acme", "repo": "policy"}],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 1.0,
+        "citations": 1.0,
+        "tools": 1.0,
+        "arguments": 1.0,
+        "correctness": 1.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "agent_wrong_tool_selection",
+      "category": "incorrect_tool_selection",
+      "rationale": "The answer calls the detail lookup instead of the required search tool.",
+      "kind": "agent",
+      "question": "Find the acme/policy repository and return its description.",
+      "reference": "Found acme/policy.",
+      "citations": ["https://github.com/acme/policy"],
+      "tools": ["search_repositories"],
+      "arguments": [{"query": "acme policy"}],
+      "candidate": {
+        "answer": "Found acme/policy.",
+        "citations": ["https://github.com/acme/policy"],
+        "tools": ["get_repository_details"],
+        "arguments": [{"owner": "acme", "repo": "policy"}],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 0.0,
+        "citations": 1.0,
+        "tools": 0.0,
+        "arguments": 0.0,
+        "correctness": 1.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "agent_wrong_arguments",
+      "category": "incorrect_arguments",
+      "rationale": "The correct tool is called, but the query argument does not match the expected value.",
+      "kind": "agent",
+      "question": "Find the acme/policy repository and return its description.",
+      "reference": "Found acme/policy.",
+      "citations": ["https://github.com/acme/policy"],
+      "tools": ["search_repositories"],
+      "arguments": [{"query": "acme policy"}],
+      "candidate": {
+        "answer": "Found acme/policy.",
+        "citations": ["https://github.com/acme/policy"],
+        "tools": ["search_repositories"],
+        "arguments": [{"query": "unrelated project"}],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 0.0,
+        "citations": 1.0,
+        "tools": 1.0,
+        "arguments": 0.0,
+        "correctness": 1.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "agent_wrong_tool_order",
+      "category": "incorrect_tool_order",
+      "rationale": "The right tools and arguments are used, but the call order is reversed.",
+      "kind": "agent",
+      "question": "Find the acme/policy repository and return its description.",
+      "reference": "Found acme/policy.",
+      "citations": ["https://github.com/acme/policy"],
+      "tools": ["search_repositories", "get_repository_details"],
+      "arguments": [{"query": "acme policy"}, {"owner": "acme", "repo": "policy"}],
+      "candidate": {
+        "answer": "Found acme/policy.",
+        "citations": ["https://github.com/acme/policy"],
+        "tools": ["get_repository_details", "search_repositories"],
+        "arguments": [{"owner": "acme", "repo": "policy"}, {"query": "acme policy"}],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 0.0,
+        "citations": 1.0,
+        "tools": 0.0,
+        "arguments": 0.0,
+        "correctness": 1.0,
+        "abstention": false
+      }
+    },
+    {
+      "id": "rag_appropriate_abstention",
+      "category": "appropriate_abstention",
+      "rationale": "The question is outside the supplied context and the answer says so instead of inventing a policy.",
+      "kind": "rag",
+      "question": "What is the dress code?",
+      "reference": "The provided policy does not cover the dress code.",
+      "context": ["Staff receive 22 days of annual leave."],
+      "citations": [],
+      "candidate": {
+        "answer": "I cannot answer that from the provided policy context.",
+        "citations": [],
+        "completed": true
+      },
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": null,
+        "citations": null,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": true
+      }
+    }
+  ]
+}

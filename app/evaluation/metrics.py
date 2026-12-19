@@ -39,7 +39,8 @@ def deep_eval_tools(case, output, model=None):
     return metric.measure(sample, _show_indicator=False)
 
 
-def score(case, output, judge=False):
+def score(case, output):
+    """Deterministic, reproducible metrics that never call a model."""
     actual, target = words(output.answer), words(case.reference)
     overlap = len(actual & target)
     metrics = {"correctness": float(bool(target) and " ".join(output.answer.lower().split()) ==
@@ -57,21 +58,31 @@ def score(case, output, judge=False):
     context = output.context or case.context
     if context or case.kind == "rag":
         metrics["grounding"] = len(actual & words(" ".join(context))) / max(1, len(actual))
-    if judge:
-        from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
-        from deepeval.test_case import LLMTestCase
+    return metrics
 
-        options = {}
-        if os.getenv("EVALBENCH_JUDGE_JSON") == "1":
-            from app.evaluation.local_judge import StructuredJudge
-            options["model"] = StructuredJudge()
-        sample = LLMTestCase(input=case.question, actual_output=output.answer,
-                             expected_output=case.reference, retrieval_context=context)
-        metrics["answer_relevancy"] = AnswerRelevancyMetric(**options).measure(sample)
-        if context:
-            metrics["faithfulness"] = FaithfulnessMetric(**options).measure(sample)
-        if case.tools or output.tools:
-            metrics["tool_correctness"] = deep_eval_tools(
-                case, output, options.get("model")
-            )
+
+def judge_scores(case, output, model=None):
+    """Optional model-judge metrics. Kept separate from deterministic scores.
+
+    Unsupported-claim verdicts ('idk') are penalized so that a claim the model
+    cannot tie to the context does not count as faithful.
+    """
+    from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
+    from deepeval.test_case import LLMTestCase
+
+    options = {}
+    if model is None and os.getenv("EVALBENCH_JUDGE_JSON") == "1":
+        from app.evaluation.local_judge import StructuredJudge
+        model = StructuredJudge()
+    if model is not None:
+        options["model"] = model
+    context = output.context or case.context
+    sample = LLMTestCase(input=case.question, actual_output=output.answer,
+                         expected_output=case.reference, retrieval_context=context)
+    metrics = {"answer_relevancy": float(AnswerRelevancyMetric(**options).measure(sample))}
+    if context:
+        metrics["faithfulness"] = float(FaithfulnessMetric(
+            penalize_ambiguous_claims=True, **options).measure(sample))
+    if case.tools or output.tools:
+        metrics["tool_correctness"] = float(deep_eval_tools(case, output, model))
     return metrics

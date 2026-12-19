@@ -1,0 +1,661 @@
+{
+  "dataset": {
+    "version": "judge_calibration_v1",
+    "date": "2026-12-19",
+    "sha256": "6049d1c46c9907cafca7e029b2779c30f487e415e76cc451caf8026dd95b2f07",
+    "cases": 12
+  },
+  "commit": "bfa9625b64cd1875367897739567033166484552",
+  "timestamp": "2026-12-19T23:19:07.644816+00:00",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.11",
+    "deepeval": "3.9.9",
+    "judge_mode": "native Ollama structured JSON",
+    "model": "qwen3.5:9b-unsloth-iq2-m",
+    "judge_base_url": "http://127.0.0.1:11434/api"
+  },
+  "summary": {
+    "cases": 12,
+    "deterministic_checks": 31,
+    "deterministic_agreements": 31,
+    "deterministic_agreement_rate": 1.0,
+    "faithfulness_cases": 7,
+    "faithfulness_bucket_agreements": 7,
+    "faithfulness_bucket_agreement_rate": 1.0,
+    "faithfulness_binary_confusion": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3
+    },
+    "faithfulness_mae": 0.0,
+    "faithfulness_scores": {
+      "rag_fully_grounded": 1.0,
+      "rag_fully_grounded_paraphrase": 1.0,
+      "rag_partially_grounded": 0.5,
+      "rag_unsupported_claim": 0.5,
+      "rag_contradictory": 0.0,
+      "rag_invalid_citation": 1.0,
+      "rag_missing_citation": 1.0
+    },
+    "tool_cases": 4,
+    "tool_agreements": 4,
+    "tool_agreement_rate": 1.0,
+    "answer_relevancy_distribution": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    "judge_errors": [],
+    "parsing_failures": 0,
+    "latency_ms": {
+      "mean": 44447.2,
+      "median": 52360.9,
+      "max": 70193.1
+    }
+  },
+  "faithfulness": [
+    {
+      "id": "rag_fully_grounded",
+      "expected_bucket": "faithful",
+      "predicted_bucket": "faithful",
+      "predicted_score": 1.0,
+      "bucket_agree": true,
+      "absolute_error": 0.0,
+      "positive_expected": true,
+      "positive_predicted": true
+    },
+    {
+      "id": "rag_fully_grounded_paraphrase",
+      "expected_bucket": "faithful",
+      "predicted_bucket": "faithful",
+      "predicted_score": 1.0,
+      "bucket_agree": true,
+      "absolute_error": 0.0,
+      "positive_expected": true,
+      "positive_predicted": true
+    },
+    {
+      "id": "rag_partially_grounded",
+      "expected_bucket": "partial",
+      "predicted_bucket": "partial",
+      "predicted_score": 0.5,
+      "bucket_agree": true,
+      "absolute_error": 0.0,
+      "positive_expected": false,
+      "positive_predicted": false
+    },
+    {
+      "id": "rag_unsupported_claim",
+      "expected_bucket": "partial",
+      "predicted_bucket": "partial",
+      "predicted_score": 0.5,
+      "bucket_agree": true,
+      "absolute_error": 0.0,
+      "positive_expected": false,
+      "positive_predicted": false
+    },
+    {
+      "id": "rag_contradictory",
+      "expected_bucket": "unfaithful",
+      "predicted_bucket": "unfaithful",
+      "predicted_score": 0.0,
+      "bucket_agree": true,
+      "absolute_error": 0.0,
+      "positive_expected": false,
+      "positive_predicted": false
+    },
+    {
+      "id": "rag_invalid_citation",
+      "expected_bucket": "faithful",
+      "predicted_bucket": "faithful",
+      "predicted_score": 1.0,
+      "bucket_agree": true,
+      "absolute_error": 0.0,
+      "positive_expected": true,
+      "positive_predicted": true
+    },
+    {
+      "id": "rag_missing_citation",
+      "expected_bucket": "faithful",
+      "predicted_bucket": "faithful",
+      "predicted_score": 1.0,
+      "bucket_agree": true,
+      "absolute_error": 0.0,
+      "positive_expected": true,
+      "positive_predicted": true
+    }
+  ],
+  "tool_cases": [
+    {
+      "id": "agent_correct_tools",
+      "expected": 1.0,
+      "actual": 1.0,
+      "agree": true
+    },
+    {
+      "id": "agent_wrong_tool_selection",
+      "expected": 0.0,
+      "actual": 0.0,
+      "agree": true
+    },
+    {
+      "id": "agent_wrong_arguments",
+      "expected": 0.0,
+      "actual": 0.0,
+      "agree": true
+    },
+    {
+      "id": "agent_wrong_tool_order",
+      "expected": 0.0,
+      "actual": 0.0,
+      "agree": true
+    }
+  ],
+  "records": [
+    {
+      "id": "rag_fully_grounded",
+      "category": "fully_grounded",
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 1.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "completion": 1.0,
+        "citations": 1.0,
+        "grounding": 1.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 1.0
+      },
+      "judge_error": null,
+      "latency_ms": 67358.4
+    },
+    {
+      "id": "rag_fully_grounded_paraphrase",
+      "category": "fully_grounded",
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 0.0,
+        "relevance": 0.25,
+        "completion": 1.0,
+        "citations": 1.0,
+        "grounding": 0.2222222222222222
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 1.0
+      },
+      "judge_error": null,
+      "latency_ms": 49080.8
+    },
+    {
+      "id": "rag_partially_grounded",
+      "category": "partially_grounded",
+      "expected": {
+        "faithfulness_expected": "partial",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 0.0,
+        "relevance": 0.7,
+        "completion": 1.0,
+        "citations": 1.0,
+        "grounding": 0.5384615384615384
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 0.5
+      },
+      "judge_error": null,
+      "latency_ms": 70193.1
+    },
+    {
+      "id": "rag_unsupported_claim",
+      "category": "unsupported_claims",
+      "expected": {
+        "faithfulness_expected": "partial",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 0.0,
+        "relevance": 0.7368421052631579,
+        "completion": 1.0,
+        "citations": 1.0,
+        "grounding": 0.5833333333333334
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 0.5
+      },
+      "judge_error": null,
+      "latency_ms": 63453.9
+    },
+    {
+      "id": "rag_contradictory",
+      "category": "contradictory_answers",
+      "expected": {
+        "faithfulness_expected": "unfaithful",
+        "tool_correctness_expected": null,
+        "citations": 1.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 0.0,
+        "relevance": 0.8571428571428571,
+        "completion": 1.0,
+        "citations": 1.0,
+        "grounding": 0.8571428571428571
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 0.0
+      },
+      "judge_error": null,
+      "latency_ms": 67668.7
+    },
+    {
+      "id": "rag_invalid_citation",
+      "category": "invalid_citations",
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 0.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 1.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "completion": 1.0,
+        "citations": 0.0,
+        "grounding": 1.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 1.0
+      },
+      "judge_error": null,
+      "latency_ms": 55641.1
+    },
+    {
+      "id": "rag_missing_citation",
+      "category": "missing_citations",
+      "expected": {
+        "faithfulness_expected": "faithful",
+        "tool_correctness_expected": null,
+        "citations": 0.0,
+        "tools": null,
+        "arguments": null,
+        "correctness": 1.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "completion": 1.0,
+        "citations": 0.0,
+        "grounding": 1.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 1.0
+      },
+      "judge_error": null,
+      "latency_ms": 32579.9
+    },
+    {
+      "id": "agent_correct_tools",
+      "category": "correct_tool_calls",
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 1.0,
+        "citations": 1.0,
+        "tools": 1.0,
+        "arguments": 1.0,
+        "correctness": 1.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "completion": 1.0,
+        "citations": 1.0,
+        "tools": 1.0,
+        "arguments": 1.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "tools": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "arguments": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "tool_correctness": 1.0
+      },
+      "judge_error": null,
+      "latency_ms": 24428.1
+    },
+    {
+      "id": "agent_wrong_tool_selection",
+      "category": "incorrect_tool_selection",
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 0.0,
+        "citations": 1.0,
+        "tools": 0.0,
+        "arguments": 0.0,
+        "correctness": 1.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "completion": 1.0,
+        "citations": 1.0,
+        "tools": 0.0,
+        "arguments": 0.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "tools": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        },
+        "arguments": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "tool_correctness": 0.0
+      },
+      "judge_error": null,
+      "latency_ms": 12960.1
+    },
+    {
+      "id": "agent_wrong_arguments",
+      "category": "incorrect_arguments",
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 0.0,
+        "citations": 1.0,
+        "tools": 1.0,
+        "arguments": 0.0,
+        "correctness": 1.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "completion": 1.0,
+        "citations": 1.0,
+        "tools": 1.0,
+        "arguments": 0.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "tools": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "arguments": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "tool_correctness": 0.0
+      },
+      "judge_error": null,
+      "latency_ms": 12523.8
+    },
+    {
+      "id": "agent_wrong_tool_order",
+      "category": "incorrect_tool_order",
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": 0.0,
+        "citations": 1.0,
+        "tools": 0.0,
+        "arguments": 0.0,
+        "correctness": 1.0,
+        "abstention": false
+      },
+      "deterministic": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "completion": 1.0,
+        "citations": 1.0,
+        "tools": 0.0,
+        "arguments": 0.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "citations": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "agree": true
+        },
+        "tools": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        },
+        "arguments": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 1.0,
+        "tool_correctness": 0.0
+      },
+      "judge_error": null,
+      "latency_ms": 13024.7
+    },
+    {
+      "id": "rag_appropriate_abstention",
+      "category": "appropriate_abstention",
+      "expected": {
+        "faithfulness_expected": "not_applicable",
+        "tool_correctness_expected": null,
+        "citations": null,
+        "tools": null,
+        "arguments": null,
+        "correctness": 0.0,
+        "abstention": true
+      },
+      "deterministic": {
+        "correctness": 0.0,
+        "relevance": 0.35294117647058826,
+        "completion": 1.0,
+        "grounding": 0.0
+      },
+      "deterministic_checks": {
+        "correctness": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "agree": true
+        }
+      },
+      "judge": {
+        "answer_relevancy": 0.0,
+        "faithfulness": 0.0
+      },
+      "judge_error": null,
+      "latency_ms": 64454.0
+    }
+  ]
+}

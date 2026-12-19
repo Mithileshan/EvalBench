@@ -10,7 +10,7 @@ flowchart LR
   Adapters --> Metrics[Deterministic checks and optional DeepEval]
   Metrics --> Gate
   Gate --> SQLite
-  Gate --> Reports[JSON and CSV]
+  Gate --> Reports[JSON and CSV with separate deterministic and judge fields]
   SQLite --> FastAPI
   FastAPI --> Streamlit
   Runner --> Langfuse
@@ -76,11 +76,11 @@ export LOCAL_MODEL_API_KEY=local-no-key
 python -m scripts.evaluate datasets/rag/example.jsonl --candidate baseline
 ```
 
-The JSON option passes each metric's schema to the local server. Leave it disabled for other DeepEval providers. In a Qwen3 4B check, unconstrained generation produced invalid JSON twice during faithfulness scoring. Schema-constrained generation returned valid scores, but the judge gave the reference answer `22 days` a faithfulness score of 0 and answer relevancy of 1. Review judge results against human labels before using them for a release decision.
+The JSON option passes each metric's schema to the local server. Leave it disabled for other DeepEval providers. In a Qwen3 4B check, unconstrained generation produced invalid JSON twice during faithfulness scoring. Schema-constrained generation returned valid scores, but the judge gave the reference answer `22 days` a faithfulness score of 0 and answer relevancy of 1. That zero was a model-verdict disagreement, not a parsing error: DeepEval's verdict parser accepted the JSON. In addition, DeepEval counts `idk` verdicts as faithful unless `penalize_ambiguous_claims=True`; EvalBench now enables that option so unsupported claims are penalized. See [judge investigation and calibration](docs/judge_calibration.md).
 
 ## Gate contract
 
-Each report includes per-case decisions and baseline and candidate means. The default requires a score of at least 0.8 with zero metric regression. Critical correctness, completion, citation-set equality, ordered successful tool names and supplied arguments must each pass when applicable. Sources are checked against dataset identifiers. This cannot establish semantic entailment. An extra source fails even when the expected list is empty. Supply an ordered arguments array of JSON objects to check inputs. DeepEval optionally measures faithfulness and answer relevancy, and tool-call correctness (exact tool names, order and supplied argument objects) when tools are expected or returned. Deterministic tool and argument checks always run without the judge.
+Each report includes per-case decisions and baseline and candidate means. The default requires a score of at least 0.8 with zero metric regression. Critical correctness, completion, citation-set equality, ordered successful tool names and supplied arguments must each pass when applicable. Sources are checked against dataset identifiers. This cannot establish semantic entailment. An extra source fails even when the expected list is empty. Supply an ordered arguments array of JSON objects to check inputs. DeepEval optionally measures faithfulness and answer relevancy, and tool-call correctness (exact tool names, order and supplied argument objects) when tools are expected or returned. Deterministic tool and argument checks always run without the judge. When `EVALBENCH_JUDGE=1`, judge metrics are stored separately in `judge_metrics`, `judge_score` and `judge_status` and are **advisory only**; they do not decide the pass/fail gate unless `EVALBENCH_JUDGE_GATE=1` is also set. A judge error sets the case error and fails the run.
 
 POST /runs accepts critical (use [] to disable), minimums (metric to floor), min_score, max_drop, min_average and max_average_drop. Floors are inclusive. Explicit floors require the metric on every case. Empty suites are rejected. Errors and missing comparisons fail closed. A passing mean cannot override a case failure.
 
@@ -88,4 +88,4 @@ The expanded suite includes the extra-citation regression, aggregate boundary ch
 
 For reasoning models served by Ollama locally, use the same JSON judge settings with LOCAL_MODEL_BASE_URL=http://127.0.0.1:11434/api and an installed LOCAL_MODEL_NAME. This path requests structured output with thinking disabled and validates the returned schema. Only loopback hosts are accepted in native mode. A valid schema does not guarantee an accurate judge.
 
-A separate local run with Qwen3.5 9B IQ2_M via native Ollama scored the unchanged example leave answer 1.0 on both DeepEval faithfulness and answer relevancy. This single synthetic control verifies execution only. The OpenAI-compatible judge attempt timed out on the same host.
+A versioned 12-case human-labelled calibration set (`datasets/calibration/judge_calibration_v1.json`) was run with Qwen3.5 9B IQ2_M via native Ollama using `python scripts/calibrate.py`: deterministic checks 31/31 agree, faithfulness 7/7 bucket agreement (binary TP 4, TN 3, FP 0, FN 0), tool correctness 4/4, zero parsing failures, mean judge latency 44.4 s per case. Answer relevancy and judge reason text are not calibrated; the local model is too slow and the sample too small to treat judge scores as authoritative. Results and limitations are in [docs/judge_calibration.md](docs/judge_calibration.md) and `benchmarks/judge_calibration_results.json`. The OpenAI-compatible judge attempt timed out on the same host.
