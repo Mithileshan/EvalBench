@@ -7,6 +7,38 @@ def words(text):
     return set(re.findall(r"\w+", text.casefold()))
 
 
+def deep_eval_tools(case, output, model=None):
+    """DeepEval tool-call accuracy: exact names, order and supplied arguments."""
+    from deepeval.metrics import ToolCorrectnessMetric
+    from deepeval.test_case import LLMTestCase, ToolCall, ToolCallParams
+
+    def calls(names, arguments):
+        return [
+            ToolCall(
+                name=name,
+                input_parameters=(
+                    arguments[i] if arguments and i < len(arguments) else None
+                ),
+            )
+            for i, name in enumerate(names)
+        ]
+
+    sample = LLMTestCase(
+        input=case.question,
+        actual_output=output.answer,
+        tools_called=calls(output.tools, output.arguments),
+        expected_tools=calls(case.tools, case.arguments),
+    )
+    params = [ToolCallParams.INPUT_PARAMETERS] if case.arguments is not None else []
+    metric = ToolCorrectnessMetric(
+        model=model,
+        should_exact_match=True,
+        evaluation_params=params,
+        async_mode=False,
+    )
+    return metric.measure(sample, _show_indicator=False)
+
+
 def score(case, output, judge=False):
     actual, target = words(output.answer), words(case.reference)
     overlap = len(actual & target)
@@ -38,4 +70,8 @@ def score(case, output, judge=False):
         metrics["answer_relevancy"] = AnswerRelevancyMetric(**options).measure(sample)
         if context:
             metrics["faithfulness"] = FaithfulnessMetric(**options).measure(sample)
+        if case.tools or output.tools:
+            metrics["tool_correctness"] = deep_eval_tools(
+                case, output, options.get("model")
+            )
     return metrics

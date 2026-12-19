@@ -41,3 +41,53 @@ def test_native_judge_schema(monkeypatch):
     judge.base_url = "https://example.invalid/api"
     with pytest.raises(ValueError):
         judge.generate("check", Verdict)
+
+
+def test_deepeval_tool_correctness_checks_names_order_and_arguments():
+    pytest.importorskip("deepeval")
+    from deepeval.models import DeepEvalBaseLLM
+
+    from app.evaluation.metrics import deep_eval_tools
+    from app.schemas import Case, Result
+
+    class UnusedModel(DeepEvalBaseLLM):
+        def __init__(self):
+            pass
+
+        def load_model(self):
+            return self
+
+        def generate(self, *args, **kwargs):
+            raise AssertionError("deterministic tool scoring must not call the model")
+
+        async def a_generate(self, *args, **kwargs):
+            raise AssertionError("deterministic tool scoring must not call the model")
+
+        def get_model_name(self):
+            return "unused"
+
+    case = Case(
+        id="agent",
+        kind="agent",
+        question="Find repositories",
+        reference="done",
+        tools=["search", "details"],
+        arguments=[{"query": "web"}, {"owner": "a", "repo": "b"}],
+    )
+    correct = Result(
+        answer="done",
+        tools=["search", "details"],
+        arguments=[{"query": "web"}, {"owner": "a", "repo": "b"}],
+    )
+    assert deep_eval_tools(case, correct, UnusedModel()) == 1.0
+    wrong_argument = correct.model_copy(
+        update={"arguments": [{"query": "other"}, {"owner": "a", "repo": "b"}]}
+    )
+    assert deep_eval_tools(case, wrong_argument, UnusedModel()) == 0.0
+    out_of_order = correct.model_copy(
+        update={
+            "tools": ["details", "search"],
+            "arguments": [{"owner": "a", "repo": "b"}, {"query": "web"}],
+        }
+    )
+    assert deep_eval_tools(case, out_of_order, UnusedModel()) == 0.0
