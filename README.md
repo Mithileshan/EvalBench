@@ -54,7 +54,7 @@ For optional integrations install ".[observability]". Export LANGFUSE_PUBLIC_KEY
 
 ## Local verification
 
-All six tests and `pip check` passed with the dashboard and observability extras installed. DeepEval 3.9.9 uses a profiling option removed in Sentry SDK 3, so the observability extra selects Sentry SDK 2.
+All seven tests and `pip check` passed with the dashboard and observability extras installed. DeepEval 3.9.9 uses a profiling option removed in Sentry SDK 3, so the observability extra selects Sentry SDK 2.
 
 - The synthetic baseline control passed. The example candidate regressed on leave from 1.0 to 0.4.
 - AgentPulse offline simulation scored 1.0 on both sides of the frameworks comparison.
@@ -63,4 +63,17 @@ All six tests and `pip check` passed with the dashboard and observability extras
 
 ![Authenticated DocuMind comparison in Streamlit](docs/dashboard.png)
 
-These checks use deterministic metrics. Provider-backed DeepEval judging and delivery to a remote Langfuse project remain unverified.
+The comparisons above use deterministic metrics. A separate check confirmed that the Langfuse SDK exported run and case metadata to a local OTLP receiver. Delivery to a hosted project was not tested.
+
+### Optional local judge
+
+Install the observability extra and export the following settings for a running llama.cpp server that supports OpenAI JSON schemas. Use the alias and address of your own service. The placeholder key below is for a loopback server without authentication.
+
+```sh
+export EVALBENCH_JUDGE=1 EVALBENCH_JUDGE_JSON=1
+export LOCAL_MODEL_NAME=documind-local LOCAL_MODEL_BASE_URL=http://127.0.0.1:18082/v1
+export LOCAL_MODEL_API_KEY=local-no-key
+python -m scripts.evaluate datasets/rag/example.jsonl --candidate baseline
+```
+
+The JSON option passes each metric's schema to the local server. Leave it disabled for other DeepEval providers. In a Qwen3 4B check, unconstrained generation produced invalid JSON twice during faithfulness scoring. Schema-constrained generation returned valid scores, but the judge gave the reference answer `22 days` a faithfulness score of 0 and answer relevancy of 1. Review judge results against human labels before using them for a release decision.

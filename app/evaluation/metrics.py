@@ -1,3 +1,4 @@
+import os
 import re
 
 
@@ -22,9 +23,14 @@ def score(case, output, judge=False):
     if judge:
         from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
         from deepeval.test_case import LLMTestCase
+
+        options = {}
+        if os.getenv("EVALBENCH_JUDGE_JSON") == "1":
+            from app.evaluation.local_judge import StructuredJudge
+            options["model"] = StructuredJudge()
         sample = LLMTestCase(input=case.question, actual_output=output.answer,
                              expected_output=case.reference, retrieval_context=context)
-        metrics["answer_relevancy"] = AnswerRelevancyMetric().measure(sample)
+        metrics["answer_relevancy"] = AnswerRelevancyMetric(**options).measure(sample)
         if context:
-            metrics["faithfulness"] = FaithfulnessMetric().measure(sample)
+            metrics["faithfulness"] = FaithfulnessMetric(**options).measure(sample)
     return metrics
