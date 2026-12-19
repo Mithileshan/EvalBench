@@ -85,3 +85,7 @@ Each report includes per-case decisions and baseline and candidate means. The de
 POST /runs accepts critical (use [] to disable), minimums (metric to floor), min_score, max_drop, min_average and max_average_drop. Floors are inclusive. Explicit floors require the metric on every case. Empty suites are rejected. Errors and missing comparisons fail closed. A passing mean cannot override a case failure.
 
 The expanded suite includes the extra-citation regression, aggregate boundary checks and a Langfuse SDK test that verifies quality, latency and token fields received by a loopback OTLP server using a synthetic case. No hosted account is required.
+
+For reasoning models served by Ollama locally, use the same JSON judge settings with LOCAL_MODEL_BASE_URL=http://127.0.0.1:11434/api and an installed LOCAL_MODEL_NAME. This path requests structured output with thinking disabled and validates the returned schema. Only loopback hosts are accepted in native mode. A valid schema does not guarantee an accurate judge.
+
+A separate local run with Qwen3.5 9B IQ2_M via native Ollama scored the unchanged example leave answer 1.0 on both DeepEval faithfulness and answer relevancy. This single synthetic control verifies execution only. The OpenAI-compatible judge attempt timed out on the same host.

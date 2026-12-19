@@ -31,3 +31,21 @@ def test_failed_tool(monkeypatch):
     monkeypatch.setattr(httpx, "post", lambda *a, **k: response(text=text))
     result = agentpulse.run(case, {"url": "local"})
     assert not result.completed and not result.tools
+
+def test_streamed_tool_arguments(monkeypatch):
+    from app.evaluation.metrics import score
+    case = load("datasets/agents/example.json")[0]
+    case.arguments = [{"topic": "policy"}]
+    events = [
+        dict(type="TOOL_CALL_START", toolCallId="x", toolCallName=case.tools[0]),
+        dict(type="TOOL_CALL_ARGS", toolCallId="x", delta='{"topic":'),
+        dict(type="TOOL_CALL_ARGS", toolCallId="x", delta='"policy"}'),
+        dict(type="TOOL_CALL_RESULT", toolCallId="x", content='{"status":"ok"}'),
+        dict(type="RUN_FINISHED"),
+    ]
+    body = "".join("data: " + json.dumps(event) + "\n\n" for event in events)
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: response(text=body))
+    result = agentpulse.run(case, {"url": "local"})
+    assert score(case, result)["arguments"] == 1
+    case.arguments = [{"topic": "wrong"}]
+    assert score(case, result)["arguments"] == 0
