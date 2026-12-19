@@ -54,7 +54,7 @@ For optional integrations install ".[observability]". Export LANGFUSE_PUBLIC_KEY
 
 ## Local verification
 
-All seven tests and `pip check` passed with the dashboard and observability extras installed. DeepEval 3.9.9 uses a profiling option removed in Sentry SDK 3, so the observability extra selects Sentry SDK 2.
+The original seven tests and `pip check` passed with the dashboard and observability extras installed. DeepEval 3.9.9 uses a profiling option removed in Sentry SDK 3, so the observability extra selects Sentry SDK 2.
 
 - The synthetic baseline control passed. The example candidate regressed on leave from 1.0 to 0.4.
 - AgentPulse offline simulation scored 1.0 on both sides of the frameworks comparison.
@@ -77,3 +77,11 @@ python -m scripts.evaluate datasets/rag/example.jsonl --candidate baseline
 ```
 
 The JSON option passes each metric's schema to the local server. Leave it disabled for other DeepEval providers. In a Qwen3 4B check, unconstrained generation produced invalid JSON twice during faithfulness scoring. Schema-constrained generation returned valid scores, but the judge gave the reference answer `22 days` a faithfulness score of 0 and answer relevancy of 1. Review judge results against human labels before using them for a release decision.
+
+## Gate contract
+
+Each report includes per-case decisions and baseline and candidate means. The default requires a score of at least 0.8 with zero metric regression. Critical correctness, completion, citation-set equality, ordered successful tool names and supplied arguments must each pass when applicable. Sources are checked against dataset identifiers. This cannot establish semantic entailment. An extra source fails even when the expected list is empty. Supply an ordered arguments array of JSON objects to check inputs. DeepEval optionally measures faithfulness and answer relevancy. Tool checks are custom.
+
+POST /runs accepts critical (use [] to disable), minimums (metric to floor), min_score, max_drop, min_average and max_average_drop. Floors are inclusive. Explicit floors require the metric on every case. Empty suites are rejected. Errors and missing comparisons fail closed. A passing mean cannot override a case failure.
+
+The expanded suite includes the extra-citation regression, aggregate boundary checks and a Langfuse SDK test that verifies quality, latency and token fields received by a loopback OTLP server using a synthetic case. No hosted account is required.

@@ -1,3 +1,4 @@
+import json
 import os
 import re
 
@@ -17,6 +18,10 @@ def score(case, output, judge=False):
         metrics["citations"] = float(set(case.citations) == set(output.citations))
     if case.tools or output.tools:
         metrics["tools"] = float(case.tools == output.tools)
+    if case.arguments is not None:
+        metrics["arguments"] = float(case.tools == output.tools and
+                                     json.dumps(case.arguments, sort_keys=True) ==
+                                     json.dumps(output.arguments, sort_keys=True))
     context = output.context or case.context
     if context or case.kind == "rag":
         metrics["grounding"] = len(actual & words(" ".join(context))) / max(1, len(actual))

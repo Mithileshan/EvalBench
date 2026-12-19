@@ -4,8 +4,16 @@ def compare(before, after, rules):
         reasons.append("adapter or metric failure")
     if after["score"] < rules.min_score:
         reasons.append("below threshold")
-    for key, value in before["metrics"].items():
-        if value - after["metrics"].get(key, 0) > rules.max_drop:
+    left, right = before["metrics"], after["metrics"]
+    for key in sorted(left.keys() | right.keys() | rules.minimums.keys()):
+        if key not in right or key not in left:
+            reasons.append(f"missing metric: {key}")
+            continue
+        if key in rules.critical and right[key] < 1:
+            reasons.append(f"critical: {key}")
+        if right[key] < rules.minimums.get(key, 0):
+            reasons.append(f"below minimum: {key}")
+        if left[key] - right[key] > rules.max_drop + 1e-12:
             reasons.append(key)
     if rules.max_latency_ms and after["latency_ms"] > rules.max_latency_ms:
         reasons.append("latency budget")
