@@ -2,9 +2,38 @@ import gzip
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import secrets
+import sys
 import threading
+import types
 
 import pytest
+
+
+def test_suppressed_span_errors_are_counted(monkeypatch):
+    from app.observability import tracing
+
+    class Broken:
+        def start_as_current_observation(self, **kwargs):
+            raise RuntimeError("unavailable")
+
+    class FailingClose:
+        def __enter__(self):
+            return None
+
+        def __exit__(self, *args):
+            raise RuntimeError("flush failed")
+
+        def start_as_current_observation(self, **kwargs):
+            return FailingClose()
+
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "test")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "test")
+    for client, expected in [(Broken(), 1), (FailingClose(), 1)]:
+        monkeypatch.setitem(sys.modules, "langfuse", types.SimpleNamespace(get_client=lambda c=client: c))
+        before = tracing.trace_failures()
+        with tracing.trace("run", "case", "mock") as span:
+            assert span is None
+        assert tracing.trace_failures() == before + expected
 
 
 def test_local_export(monkeypatch):

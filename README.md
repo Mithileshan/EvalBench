@@ -63,7 +63,7 @@ The original seven tests and `pip check` passed with the dashboard and observabi
 
 ![Authenticated DocuMind comparison in Streamlit](docs/dashboard.png)
 
-The comparisons above use deterministic metrics. A separate check confirmed that the Langfuse SDK exported run and case metadata to a local OTLP receiver. Delivery to a hosted project was not tested.
+The comparisons above use deterministic metrics. A separate check confirmed that the Langfuse SDK exported run and case metadata to a local OTLP receiver. Delivery to a hosted project was not tested. Suppressed trace start, update and close errors increment a failure counter returned by `tracing.trace_failures()` and emit a warning.
 
 ### Optional local judge
 

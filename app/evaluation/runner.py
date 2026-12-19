@@ -12,7 +12,7 @@ from app.core.config import ADAPTERS, configs
 from app.database.store import save
 from app.evaluation.metrics import score
 from app.evaluation.regression import compare
-from app.observability.tracing import trace
+from app.observability.tracing import record_failure, trace
 
 
 def evaluate(key, case, config):
@@ -33,8 +33,8 @@ def evaluate(key, case, config):
         if span is not None:
             try:
                 span.update(output={k: row[k] for k in ("score", "latency_ms", "error", "tokens")})
-            except Exception:
-                pass
+            except Exception as exc:
+                record_failure("update", exc)
     return row
 
 
