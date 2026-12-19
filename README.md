@@ -54,12 +54,13 @@ For optional integrations install ".[observability]". Export LANGFUSE_PUBLIC_KEY
 
 ## Local verification
 
-Six pytest tests passed. The three-case synthetic control passed. The candidate failed one case, with the leave score declining from 1.0 to 0.4. The offline AgentPulse API also returned three completed tool calls through the adapter. These observations describe fixture and protocol behavior. Live model quality, optional judges, remote traces, Docker and dashboard rendering remain unverified.
+All six tests and `pip check` passed with the dashboard and observability extras installed. DeepEval 3.9.9 uses a profiling option removed in Sentry SDK 3, so the observability extra selects Sentry SDK 2.
 
-## Local integration verification
+- The synthetic baseline control passed. The example candidate regressed on leave from 1.0 to 0.4.
+- AgentPulse offline simulation scored 1.0 on both sides of the frameworks comparison.
+- For authenticated DocuMind queries, set `EVALBENCH_DOCUMIND_QUERY_URL` to the workspace query endpoint and `EVALBENCH_DOCUMIND_TOKEN` to its bearer token. On the loaner display case, `documind_dense` and `documind` both scored 1.0 with a local Qwen3 4B provider. Chromium displayed the report and downloaded its CSV.
+- The same small local model on both sides scored 1.0 on capital and arithmetic but 0.5 on extraction. The gate failed because the response included surrounding words along with the requested code.
 
-Six tests passed using a shared Python environment. The dataset loader accepted one RAG case, three language model cases and one agent case. A live HTTP comparison through POST /runs used `agentpulse` on both sides with `datasets/agents/agentpulse.json`. Both scored 1.0 in offline simulation. Report retrieval and CSV export passed. This checks repeatability for one fixture.
+![Authenticated DocuMind comparison in Streamlit](docs/dashboard.png)
 
-For authenticated DocuMind queries, set `EVALBENCH_DOCUMIND_QUERY_URL` to the workspace query endpoint and `EVALBENCH_DOCUMIND_TOKEN` to its bearer token. The `documind_dense` configuration selects dense retrieval. Ingestion failed before the comparison could run.
-
-DeepEval scoring and Langfuse trace delivery remain unverified. Neither SDK was installed, and the local report alone cannot confirm remote delivery.
+These checks use deterministic metrics. Provider-backed DeepEval judging and delivery to a remote Langfuse project remain unverified.

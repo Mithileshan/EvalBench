@@ -8,8 +8,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install ".[test]"
+      - run: pip install ".[test,dashboard,observability]"
+      - run: python -m pip check
       - run: python -m pytest -q
+        env:
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
       - run: python -m scripts.evaluate datasets/rag/example.jsonl datasets/agents/example.json datasets/llm/example.json --candidate baseline
       - run: docker compose build
       - run: docker compose up -d --wait --wait-timeout 100
